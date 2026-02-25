@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* EPITOME Streetwear Color Scheme */
+:root {
+  /* Primary Colors */
+  --background: #F5F0EA;
+  --foreground: #1A1A1A;
+  
+  /* Accents */
+  --accent: #FF6B35;
+  --accent-light: #FFB347;
+  
+  /* Neutrals */
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --border: #E8E3DE;
+  --muted: #D4CFCA;
+  --muted-foreground: #666666;
+  
+  /* Header */
+  --header-bg: #0A0A0A;
+  --header-bg-glass: rgba(10, 10, 10, 0.75);
+  --header-text: #FFFFFF;
+  --header-text-muted: #999999;
+  --header-hover: rgba(255, 107, 53, 0.1);
+  
+  /* UI Elements */
+  --ring: #FF6B35;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Spacing & Radius */
+  --radius: 0px;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+}
+
+/* Animation Utilities */
+@layer utilities {
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes infinite-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes parallax-drift {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(20px);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-in-up {
+    animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-in;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-infinite-scroll {
+    animation: infinite-scroll 30s linear infinite;
+  }
+
+  .animate-parallax-drift {
+    animation: parallax-drift 6s ease-in-out infinite;
+  }
+
+  @keyframes slideDownFromTop {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes navItemHover {
+    0% {
+      background-color: transparent;
+    }
+    100% {
+      background-color: var(--header-hover);
+    }
+  }
+
+  .animate-slide-down {
+    animation: slideDownFromTop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Typography Scales */
+  h1 {
+    @apply text-7xl font-black leading-none tracking-tighter text-balance;
+  }
+  
+  h2 {
+    @apply text-5xl font-black leading-tight tracking-tight text-balance;
+  }
+  
+  h3 {
+    @apply text-3xl font-bold leading-tight text-balance;
+  }
+  
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
